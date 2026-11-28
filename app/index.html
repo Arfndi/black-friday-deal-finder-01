@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSignal — Black Friday Finder</title>
+<meta name="description" content="59 real Black Friday 2026 deals, each price checked at the store on 27 Nov 2026, with an honest signal on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>DealSignal</h1>
+        <p class="tagline">Black Friday deals, checked by hand — with a signal on every one.</p>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Snapshot summary">
+      <div class="stat"><strong id="statDeals">59</strong><span>deals checked</span></div>
+      <div class="stat"><strong id="statStores">7</strong><span>stores</span></div>
+      <div class="stat"><strong id="statBest">–</strong><span>biggest saving</span></div>
+      <div class="stat"><strong>27 Nov 2026</strong><span>prices read</span></div>
+    </div>
+  </div>
+  <p class="hero-note">Every price below was read at the store or in a deals source naming the store on <strong>27 Nov 2026</strong>. Prices move fast this weekend — the store page is the final word.</p>
+</header>
+
+<section class="controls" aria-label="Search and filters">
+  <div class="controls-inner">
+    <div class="field grow">
+      <label for="searchInput">Search deals</label>
+      <input id="searchInput" type="search" placeholder="Try “OLED”, “Switch 2”, “air fryer”…" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="categorySelect">Category</label>
+      <select id="categorySelect"></select>
+    </div>
+    <div class="field">
+      <label for="storeSelect">Store</label>
+      <select id="storeSelect"></select>
+    </div>
+    <div class="field">
+      <label for="discountSelect">Min. discount</label>
+      <select id="discountSelect">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="35">35% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="signalSelect">Deal signal</label>
+      <select id="signalSelect">
+        <option value="all">All signals</option>
+        <option value="new-low">New low</option>
+        <option value="strong">Strong price</option>
+        <option value="routine">Routine sale</option>
+        <option value="caution">Anchor caution</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sortSelect">Sort by</label>
+      <select id="sortSelect">
+        <option value="score">Best deal score</option>
+        <option value="pct">Biggest discount %</option>
+        <option value="save">Biggest $ saving</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+  </div>
+  <p class="result-count" id="resultCount" aria-live="polite"></p>
+</section>
+
+<main>
+  <section class="grid-wrap" aria-label="Deals">
+    <div class="grid" id="dealGrid"></div>
+    <p class="empty" id="emptyState" hidden>No deals match those filters. Try clearing the search or lowering the minimum discount.</p>
+  </section>
+
+  <section class="method" aria-label="How the signals work">
+    <h2>How to read the signal</h2>
+    <div class="method-grid">
+      <article>
+        <h3><span class="badge sig-new-low">New low</span></h3>
+        <p>A price-history source or deals roundup calls this the lowest price tracked for the product, or the best price seen for the model. The evidence line on each card says who said so.</p>
+      </article>
+      <article>
+        <h3><span class="badge sig-strong">Strong price</span></h3>
+        <p>A real cut against the store’s usual or comparable price, worth buying at if you wanted the product anyway. Not claimed as a record low.</p>
+      </article>
+      <article>
+        <h3><span class="badge sig-routine">Routine sale</span></h3>
+        <p>A small, ordinary discount of the kind that returns often. Listed for completeness — no need to rush.</p>
+      </article>
+      <article>
+        <h3><span class="badge sig-caution">Anchor caution</span></h3>
+        <p>The “usual price” anchor looks inflated or was questioned by a deals source. Judge these on the final price and the product, not the headline percentage.</p>
+      </article>
+    </div>
+    <p class="method-note">How prices were checked: each deal was read on the store’s own product page or in a dated deals roundup naming the store, on 27 Nov 2026. “Usual price” is the store’s comparable/was price or the list price the source printed next to the sale price. Best Buy’s “Comp. Value” is the store’s reference number, not proof the item ever sold for that much — that is exactly what the signal is for. Nothing here was invented: if a price could not be verified on a real page, the deal was left out.</p>
+  </section>
+</main>
+
+<footer>
+  <p>DealSignal is an offline snapshot taken 27 Nov 2026 for Black Friday / Cyber Monday 2026. Store links open the product at the store; availability and price there decide.</p>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close details">×</button>
+    <p class="modal-cat" id="modalCat"></p>
+    <h2 id="modalTitle"></h2>
+    <p class="modal-store" id="modalStore"></p>
+    <div class="modal-prices">
+      <span class="price-now" id="modalSale"></span>
+      <span class="price-was" id="modalUsual"></span>
+      <span class="badge pct" id="modalPct"></span>
+    </div>
+    <p class="modal-signal"><span class="badge" id="modalSignal"></span></p>
+    <h3>Why this signal</h3>
+    <p id="modalEvidence"></p>
+    <h3>Price check</h3>
+    <p id="modalChecked"></p>
+    <a class="store-link big" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">View at store</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
